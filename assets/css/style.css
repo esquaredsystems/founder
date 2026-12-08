@@ -1047,6 +1047,38 @@ html[data-theme="dark"] .chip--on:hover { color: #10201d; }
   color: var(--text-faint);
 }
 
+/* A training split into modules (catalog-view.js groups its materials by
+   the `module` field from trainings.json). Each section gets its own
+   heading so an upcoming, empty module still shows in outline. */
+.module-section {
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.module-section:first-of-type {
+  margin-top: 1.2rem;
+  padding-top: 0;
+  border-top: none;
+}
+.module-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+.module-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.15rem 0.6rem;
+}
+
 /* ------------------------------------------------- course material lists -- */
 /* Slide decks and handouts, listed under the course or training they belong
    to. The list is deliberately quiet: it sits below the outline and should not

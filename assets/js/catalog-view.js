@@ -17,7 +17,7 @@
 
   var DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2ZM4 19h16v2H4v-2Z"/></svg>';
 
-  function renderMaterials(materials) {
+  function renderMaterialGroup(materials) {
     if (!materials || !materials.length) return '';
     var videos = [];
     var files = [];
@@ -41,6 +41,40 @@
       });
       html += '</ul>';
     }
+    return html;
+  }
+
+  function renderMaterials(item) {
+    var materials = item.materials || [];
+    var modules = item.modules || [];
+
+    if (!modules.length) {
+      return renderMaterialGroup(materials);
+    }
+
+    var byModule = {};
+    materials.forEach(function (m) {
+      var key = m.module || '';
+      if (!byModule[key]) byModule[key] = [];
+      byModule[key].push(m);
+    });
+
+    var html = '';
+    modules.forEach(function (mod) {
+      var modMaterials = byModule[mod.number] || [];
+      html += '<div class="module-section">';
+      html += '<h3 class="module-heading">Module ' + escapeHtml(mod.number) + ': ' + escapeHtml(mod.title);
+      if (mod.status) {
+        html += ' <span class="module-status">' + escapeHtml(mod.status) + '</span>';
+      }
+      html += '</h3>';
+      if (modMaterials.length) {
+        html += renderMaterialGroup(modMaterials);
+      } else {
+        html += '<p class="course__meta">No materials yet.</p>';
+      }
+      html += '</div>';
+    });
     return html;
   }
 
@@ -79,7 +113,7 @@
         var body = item.summary || item.topics || '';
         var bodyHtml = body ? '<div class="course__body">' + escapeHtml(body) + '</div>' : '';
 
-        mount.innerHTML = metaHtml + bodyHtml + renderMaterials(item.materials);
+        mount.innerHTML = metaHtml + bodyHtml + renderMaterials(item);
       })
       .catch(function () { showNotFound(mount, opts.listUrl, opts.listLabel); });
   };
